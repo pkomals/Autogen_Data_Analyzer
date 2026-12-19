@@ -41,9 +41,8 @@ A modular, multi-agent system built using **AutoGen** for analyzing and visualiz
 ```
 Autogen_Data_Analyzer/
 ├── agents/
-│
-├── prompts/
-│   ├── data_analyzer_message.py       # System prompt template for DataAnalyzer
+│   ├── prompts/
+│   │   └── data_analyzer_message.py   # System prompt template for DataAnalyzer
 │   ├── Data_Analyzer_agent.py         # Creates and registers the analyzer agent
 │   └── Code_Executer_agent.py         # Creates and registers the code executor agent
 │
@@ -58,6 +57,8 @@ Autogen_Data_Analyzer/
 │   └── analyzer_gpt.py                # Defines agent teams and interaction logic
 │
 ├── main.py                            # Entry point to launch the agent workflow
+├── streamlit_app.py                   # CSV upload and chat interface
+├── requirements.txt                   # Python dependencies
 ├── LICENSE
 ├── README.md
 └── .gitignore
@@ -72,7 +73,7 @@ Autogen_Data_Analyzer/
 
 - Python 3.10+
 - Docker (for sandboxed code execution)
-- OpenAI API Key (or Claude via Anthropic)
+- An OpenAI API key with access to the model in `config/constants.py`
 
 ---
 
@@ -81,14 +82,14 @@ Autogen_Data_Analyzer/
 ```bash
 # Clone the repo
 git clone https://github.com/pkomals/Autogen_Data_Analyzer.git
-
+cd Autogen_Data_Analyzer
 
 # Set up virtual environment
 python -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
 
 # Install Python dependencies
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ---
@@ -105,9 +106,19 @@ OPENAI_API_KEY=your_openai_key
 
 ### ▶️ Run the Streamlit App
 
+From the repository root with the virtual environment active, check that
+Docker is running before starting the UI. If `docker info` cannot reach
+the daemon, start Docker and try again.
+
 ```bash
-streamlit run streamlit/app.py
+docker info
+python -m streamlit run streamlit_app.py
 ```
+
+Upload a CSV in the browser, then enter a question such as
+`How many rows are in data.csv?` The code executor sees the upload
+as `data.csv` in its working directory. Use sample data suitable for processing by the
+configured model.
 
 ---
 
