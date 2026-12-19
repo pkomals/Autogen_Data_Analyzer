@@ -1,13 +1,13 @@
 from autogen_ext.code_executors.docker import DockerCommandLineCodeExecutor
 from config.constants import TIMEOUT_DOCKER, WORK_DIR_DOCKER
 
-def getDockerCommandLineCodeExecutor():
+def getDockerCommandLineCodeExecutor(work_dir=WORK_DIR_DOCKER):
     docker = DockerCommandLineCodeExecutor(
         # a default python image is created if not specified
         # image="python:3.9-slim",
         # can be any valid docker image with necessary dependencies pre-installed
         image="python:3.9-slim",
-        work_dir=WORK_DIR_DOCKER,
+        work_dir=work_dir,
         timeout=TIMEOUT_DOCKER
     )
     return docker
