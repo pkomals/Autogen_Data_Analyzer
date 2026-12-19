@@ -111,6 +111,19 @@ streamlit run streamlit/app.py
 
 ---
 
+### Run a question from the terminal
+
+With the same environment and Docker running, place a CSV such as
+`sales.csv` in the configured working directory (`temp/` by default).
+Use the filename relative to that directory in your question.
+
+```bash
+python main.py --task "How many rows in sales.csv have an empty city field?"
+```
+
+Without `--task`, the original example expects `Titanic-Dataset.csv`
+in the working directory. Run `python main.py --help` to see the options.
+
 ## 💬 How the Agents Collaborate
 ### Team
 The multi-agent conversation is orchestrated using AutoGen’s RoundRobinGroupChat, which:
